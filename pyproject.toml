@@ -1,0 +1,50 @@
+[project]
+name = "bank-marketing-drift"
+version = "0.1.0"
+description = "Bank term-deposit marketing classification under changing economic conditions."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "captum>=0.7.0",
+    "ipykernel>=6.29.0",
+    "jupyterlab>=4.2.0",
+    "matplotlib>=3.9.0",
+    "numpy>=1.26.0",
+    "onnx>=1.16.0",
+    "onnxruntime>=1.18.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0.0",
+    "requests>=2.32.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.13.0",
+    "torch>=2.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11.0",
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+    "types-pyyaml>=6.0.12",
+    "types-requests>=2.32.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bank_marketing_drift"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+disallow_untyped_defs = true
+check_untyped_defs = true
+ignore_missing_imports = true

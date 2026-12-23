@@ -1,0 +1,93 @@
+
+dataset:
+  source_url: "https://raw.githubusercontent.com/selva86/datasets/master/bank-additional-full.csv"
+  raw_csv_path: "data/raw/bank-additional-full.csv"
+  cleaned_csv_path: "data/processed/bank-additional-cleaned.csv"
+  separator: ";"
+  download_timeout_seconds: 30
+  target_column: "y"
+  target_indicator_column: "subscribed_indicator"
+  not_contacted_days_code: 999
+
+splits:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  random_seeds: [42, 123, 456]
+
+evaluation:
+  top_selection_fraction: 0.10
+  proposed_within_block_lift_goal: 1.5
+  time_block_count: 4
+
+features:
+  customer_and_campaign_numeric:
+    - "age"
+    - "campaign"
+    - "pdays"
+    - "previous"
+
+  customer_and_campaign_categorical:
+    - "job"
+    - "marital"
+    - "education"
+    - "default"
+    - "housing"
+    - "loan"
+    - "contact"
+    - "month"
+    - "day_of_week"
+    - "poutcome"
+
+  economic_numeric:
+    - "emp.var.rate"
+    - "cons.price.idx"
+    - "cons.conf.idx"
+    - "euribor3m"
+    - "nr.employed"
+
+  ambiguous_pre_call_columns:
+    - "campaign"
+    - "contact"
+    - "month"
+    - "day_of_week"
+
+  leakage_only_columns:
+    - "duration"
+
+guardrails:
+  valid_target_labels: ["yes", "no"]
+
+  numeric_bounds:
+    age: [15.0, 120.0]
+    duration: [0.0, 10000.0]
+    campaign: [1.0, 100.0]
+    pdays: [0.0, 999.0]
+    previous: [0.0, 50.0]
+    emp.var.rate: [-10.0, 10.0]
+    cons.price.idx: [50.0, 200.0]
+    cons.conf.idx: [-100.0, 100.0]
+    euribor3m: [-5.0, 25.0]
+    nr.employed: [1000.0, 10000.0]
+artifacts:
+  figures_dir: "artifacts/figures"
+  preprocessors_dir: "artifacts/preprocessors"
+  models_dir: "artifacts/models"
+  reports_dir: "artifacts/reports"
+
+training:
+  batch_size: 256
+  max_epochs: 30
+  early_stopping_patience: 5
+  default_learning_rate: 0.001
+  learning_rate_grid: [0.0003, 0.001, 0.003, 0.01]
+  single_layer_hidden_units_grid: [32, 64, 128]
+  two_layer_hidden_units_grid:
+    - [64, 32]
+    - [128, 64]
+  dropout_rate_grid: [0.0, 0.2, 0.4]
+  weight_decay_grid: [0.0, 0.0001, 0.001]
+  logistic_inverse_regularization_grid: [0.01, 0.1, 1.0, 10.0]
+  logistic_max_iterations: 1000
+  onnx_opset_version: 17
+  onnx_conformance_tolerance: 0.0001
